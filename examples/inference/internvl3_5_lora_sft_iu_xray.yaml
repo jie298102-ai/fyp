@@ -1,0 +1,5 @@
+model_name_or_path: OpenGVLab/InternVL3_5-8B-HF
+adapter_name_or_path: saves/internvl3_5-8b/lora/sft_iu_xray
+template: intern_vl
+infer_backend: huggingface
+trust_remote_code: true

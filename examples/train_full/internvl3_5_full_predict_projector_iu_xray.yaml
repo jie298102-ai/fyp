@@ -1,0 +1,28 @@
+### model — point to the trained checkpoint
+model_name_or_path: saves/internvl3_5-8b/full/sft_projector_iu_xray_256
+image_max_pixels: 262144
+crop_to_patches: false
+trust_remote_code: true
+
+### method
+stage: sft
+do_predict: true
+finetuning_type: full
+
+### dataset
+eval_dataset: iu_xray_test
+template: intern_vl
+cutoff_len: 4096
+overwrite_cache: true
+preprocessing_num_workers: 1
+dataloader_num_workers: 4
+
+### output
+output_dir: saves/internvl3_5-8b/full/sft_projector_iu_xray_256
+overwrite_output_dir: true
+report_to: none
+
+### eval
+per_device_eval_batch_size: 1
+predict_with_generate: true
+ddp_timeout: 180000000

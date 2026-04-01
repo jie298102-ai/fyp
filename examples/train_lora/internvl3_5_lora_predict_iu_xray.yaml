@@ -1,0 +1,29 @@
+### model
+model_name_or_path: OpenGVLab/InternVL3_5-8B-HF
+# adapter_name_or_path: saves/internvl3_5-8b/lora/sft_iu_xray
+image_max_pixels: 589824
+crop_to_patches: true
+trust_remote_code: true
+
+### method
+stage: sft
+do_predict: true
+# finetuning_type: lora
+
+### dataset
+eval_dataset: iu_xray_test
+template: intern_vl
+cutoff_len: 8192
+overwrite_cache: true
+preprocessing_num_workers: 1
+dataloader_num_workers: 4
+
+### output
+output_dir: saves/internvl3_5-8b/lora/predict_iu_xray
+overwrite_output_dir: true
+report_to: none
+
+### eval
+per_device_eval_batch_size: 1
+predict_with_generate: true
+ddp_timeout: 180000000
